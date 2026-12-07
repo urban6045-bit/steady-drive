@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steady – Drive smooth. Score safe.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%2322c58b'/%3E%3Cpath d='M13 31a13 13 0 1 1 22 0' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M18 30l6-7 6 7' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Steady"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{--bg:#0b1220;--card:#141d30;--ink:#eaf0ff;--mut:#8fa0c2;--line:#25324d;--g:#22c55e;--y:#facc15;--r:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root{--bg:#eef3fa;--card:#fff;--ink:#0f1b33;--mut:#5b6b89;--line:#dbe3f0;--g:#16a34a;--y:#ca8a04;--r:#dc2626}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;--c:var(--mut);transition:background .6s}
+body.g{--c:var(--g)}body.y{--c:var(--y)}body.r{--c:var(--r)}
+body.run::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%);transition:background .6s}
+main{position:relative;max-width:560px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;flex:none;filter:drop-shadow(0 4px 10px rgba(14,165,164,.35))}h1{font-size:22px;margin:0;letter-spacing:.2px;line-height:1}.tag{font-size:11px;color:var(--mut);margin-top:4px}
+.chips{display:flex;gap:6px}.chip{font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.chip.on{color:var(--g);border-color:var(--g)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.hero{text-align:center;padding:18px 14px 14px}
+.ring{position:relative;width:240px;max-width:78vw;margin:0 auto}
+.ring svg{width:100%;display:block;transform:rotate(-90deg)}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--c);transition:stroke-dashoffset .8s,stroke .6s}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num{font-size:72px;font-weight:800;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.lbl{font-size:15px;font-weight:600;margin-top:4px;color:var(--c)}
+.sub{color:var(--mut);font-size:12px;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{text-align:center;padding:12px 6px}.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.stat small{color:var(--mut);font-size:11px}
+.c-g{color:var(--g)}.c-y{color:var(--y)}.c-r{color:var(--r)}.c-n{color:var(--ink)}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin:0 0 10px;font-weight:600}
+canvas{width:100%;height:150px;display:block}
+.m{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--g);transition:width .5s,background .4s}
+.m span:last-child{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13px}li:first-child{border:0}
+li em{font-style:normal;color:var(--mut)}.empty{color:var(--mut);font-size:13px}
+.btns{display:flex;gap:10px;margin:4px 0 12px}
+button{flex:1;font:inherit;font-weight:700;font-size:17px;padding:16px;border:0;border-radius:16px;cursor:pointer;color:#06210f;background:var(--g)}
+button.stop{background:var(--r);color:#fff}button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:14px;font-weight:600;flex:.6}
+.note{color:var(--mut);font-size:12px;text-align:center}
+.legend{display:flex;gap:12px;justify-content:center;font-size:12px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-120px);background:var(--card);border:1px solid var(--c);padding:10px 16px;border-radius:14px;font-weight:600;transition:transform .3s;z-index:5;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:rgba(5,10,20,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.ov.show{display:flex}
+.ov .card{max-width:420px;width:100%;text-align:center}.ov .num{font-size:84px}
+.hide{display:none}
+</style></head>
+<body>
+<main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea5a4"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M13 31a13 13 0 1 1 22 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M18 30l6-7 6 7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Steady</h1><div class="tag">Drive smooth. Score safe.</div></div></div><div class="chips"><span class="chip" id="cGps">GPS</span><span class="chip" id="cMot">Motion</span></div></header>
+
+<section class="card hero">
+ <div class="ring">
+  <svg viewBox="0 0 220 220"><circle class="bg" cx="110" cy="110" r="94" fill="none" stroke-width="16"/><circle id="fg" class="fg" cx="110" cy="110" r="94" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6"/></svg>
+  <div class="mid"><div class="num" id="num">--</div><div class="lbl" id="lbl">Ready</div><div class="sub" id="sub">Press Start Trip</div></div>
+ </div>
+ <div class="legend"><span><i style="background:var(--g)"></i>80+ Safe</span><span><i style="background:var(--y)"></i>60–79 Improve</span><span><i style="background:var(--r)"></i>&lt;60 Unsafe</span></div>
+</section>
+
+<div class="btns"><button id="go">Start Trip</button><button class="ghost" id="demo">Demo mode</button></div>
+<p class="note" id="hint">Mount your phone securely and start before you drive. Never use the app while driving.</p>
+
+<section class="grid" style="margin-bottom:12px">
+ <div class="card stat"><b id="s5">--</b><small>Last 5 min</small></div>
+ <div class="card stat"><b id="sT">--</b><small>Trip average</small></div>
+ <div class="card stat"><b id="sE" class="c-n">0</b><small>Events</small></div>
+</section>
+
+<section class="card"><h2>Score · last 5 minutes</h2><canvas id="cv"></canvas></section>
+
+<section class="card"><h2>Live forces</h2>
+ <div class="m"><span>Braking</span><div class="bar"><i id="b0"></i></div><span id="v0">0.0</span></div>
+ <div class="m"><span>Acceleration</span><div class="bar"><i id="b1"></i></div><span id="v1">0.0</span></div>
+ <div class="m"><span>Cornering</span><div class="bar"><i id="b2"></i></div><span id="v2">0.0</span></div>
+ <div class="m"><span>Jolts</span><div class="bar"><i id="b3"></i></div><span id="v3">0.0</span></div>
+ <div class="sub" style="text-align:right" id="spd">Speed – km/h · m/s²</div>
+</section>
+
+<section class="card"><h2>Recent events</h2><ul id="ev"><li class="empty">No events yet.</li></ul></section>
+<p class="note">How it works: scoring starts right away while sensors fine-tune over the first 30 seconds. Every second the app scores braking, acceleration, cornering and jolts. Each risky event drops your live score, which then recovers as you drive smoothly. All data stays on your device.</p>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="ov" id="ov"><div class="card"><h2>Trip summary</h2><div class="num" id="oN">--</div><div class="lbl" id="oL"></div>
+ <ul style="text-align:left;margin:14px 0" id="oList"></ul><button id="again">New trip</button></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CIRC=590.6, WIN=300;
+const lv=s=>s>=80?'g':s>=60?'y':'r';
+const LBL={g:'Safe driving',y:'Needs improvement',r:'Unsafe driving'};
+const COL=()=>{const s=getComputedStyle(document.body);return{g:s.getPropertyValue('--g').trim(),y:s.getPropertyValue('--y').trim(),r:s.getPropertyValue('--r').trim(),line:s.getPropertyValue('--line').trim(),mut:s.getPropertyValue('--mut').trim()}};
+const TH={brake:3.0,acc:2.8,turn:3.0};
+let S=null,timer=null,wl=null,gpsId=null;
+
+function newState(demo){return{demo,t0:Date.now(),calib:demo?8:30,calibDone:false,calibM:[],thrJ:6.5,live:100,hist:[],evs:[],cd:{},
+ a:0,lat:0,v:0,gpsT:0,mMax:0,gotMotion:false,pv:null,dist:0,cnt:{},
+ sd:{mode:'calm',left:70,v:12,yaw:0}}}
+
+async function start(demo){
+ S=newState(demo);
+ $('go').textContent='End Trip';$('go').className='stop';$('demo').classList.add('hide');
+ document.body.classList.add('run');$('ev').innerHTML='<li class="empty">No events yet.</li>';
+ $('hint').textContent=demo?'Demo mode: simulated drive with calm and aggressive phases.':'Scoring starts right away. Sensors fine-tune during the first 30 seconds.';
+ if(!demo){
+  try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted')toast('Motion access denied')}}catch(e){}
+  window.addEventListener('devicemotion',onMotion);
+  if(navigator.geolocation)gpsId=navigator.geolocation.watchPosition(onFix,()=>toast('GPS unavailable – using motion only'),{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+  try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+  setTimeout(()=>{if(S&&!S.demo&&!S.gotMotion&&!S.gpsT)toast('No sensors detected. Try Demo mode.')},4000);
+ }
+ timer=setInterval(tick,1000);tick();
+}
+
+function onMotion(e){
+ let ax,ay,az;const l=e.acceleration;
+ if(l&&l.x!=null){ax=l.x;ay=l.y;az=l.z}
+ else{const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;
+  const G=S.g=S.g||{x:g.x,y:g.y,z:g.z};G.x+=.1*(g.x-G.x);G.y+=.1*(g.y-G.y);G.z+=.1*(g.z-G.z);ax=g.x-G.x;ay=g.y-G.y;az=g.z-G.z}
+ S.gotMotion=true;S.mMax=Math.max(S.mMax,Math.hypot(ax,ay,az));
+}
+function onFix(p){
+ if(!S)return;const c=p.coords,t=p.timestamp;S.gpsT=Date.now();
+ const v=c.speed==null?S.v:Math.max(0,c.speed),h=c.heading;
+ if(S.pv&&t>S.pv.t){const dt=(t-S.pv.t)/1000;
+  if(dt<5){S.a=Math.max(-12,Math.min(12,(v-S.pv.v)/dt));S.dist+=(v+S.pv.v)/2*dt;
+   if(h!=null&&S.pv.h!=null&&v>3){let d=h-S.pv.h;d=((d+540)%360)-180;S.lat=v*(d*Math.PI/180)/dt}else S.lat=0}}
+ S.v=v;S.pv={t,v,h};
+}
+
+function simStep(){
+ const d=S.sd;d.left--;if(d.left<=0){d.mode=d.mode==='calm'?'aggr':'calm';d.left=d.mode==='calm'?60+Math.random()*50:30+Math.random()*25}
+ const p=d.mode==='calm'?.015:.22,R=(a,b)=>a+Math.random()*(b-a);
+ let a=R(-.5,.5),lat=R(-.8,.8),j=R(.6,1.4);
+ if(Math.random()<p){const r=Math.random();
+  if(r<.35)a=-R(3.2,5);else if(r<.6)a=R(3,4.2);else if(r<.85)lat=(Math.random()<.5?-1:1)*R(3.2,4.6);else j=R(5.5,8)}
+ if(d.v>24&&a>0)a=-a;if(d.v<5&&a<0)a=-a;
+ d.v=Math.max(0,d.v+a);S.a=a;S.lat=lat;S.v=d.v;S.gpsT=Date.now();S.mMax=j;S.dist+=d.v;S.gotMotion=true;
+}
+
+function tick(){
+ const now=Date.now(),el=(now-S.t0)/1000;
+ if(S.demo)simStep();
+ const fresh=S.demo||(now-S.gpsT<3500),a=fresh?S.a:0,lat=fresh?S.lat:0,v=fresh?S.v:0,m=S.mMax;S.mMax=0;
+ const cur={brake:Math.max(0,-a),acc:Math.max(0,a),turn:Math.abs(lat),jolt:m};
+ chips();meters(cur,v,fresh);
+ if(el<S.calib)S.calibM.push(m);
+ else if(!S.calibDone){S.calibDone=true;const a2=S.calibM.slice().sort((x,y)=>x-y),p95=a2[Math.floor(a2.length*.95)]||0;
+  S.thrJ=Math.min(9,Math.max(4.5,p95*2.2));toast('Sensors calibrated');
+  $('hint').textContent='Drive smoothly: brake gently, accelerate steadily, take corners gradually.'}
+ const parked=fresh&&v<1.5;
+ const th={...TH,jolt:S.thrJ};
+ let fired=0;
+ if(!parked){
+  [['brake','Harsh braking',cur.brake,'m/s²'],['acc','Sudden acceleration',cur.acc,'m/s²'],['turn','Sharp turn',cur.turn,'m/s²']].forEach(([k,n,val,u])=>{
+   if(val>=th[k]&&now-(S.cd[k]||0)>5000){S.cd[k]=now;fired++;ev(k,n,val,th[k],u,el)}});
+  if(!fired&&cur.jolt>=th.jolt&&now-(S.cd.jolt||0)>5000){S.cd.jolt=now;ev('jolt','Abrupt movement',cur.jolt,th.jolt,'m/s²',el)}
+ }
+ const i=parked?0:Math.max(cur.brake/3.2,cur.acc/3,cur.turn/3.2,cur.jolt/(th.jolt*1.5));
+ const s=Math.max(0,Math.min(100,100-Math.max(0,i-.5)*90));
+ S.live+=.08*(s-S.live);if(S.liveHit){S.live=Math.max(0,S.live-S.liveHit);S.liveHit=0}
+ S.hist.push({t:el,s:S.live});
+ render(el);
+}
+function ev(k,n,val,thr,u,el){
+ const sev=val/thr;S.liveHit=(S.liveHit||0)+9*Math.min(2,sev);S.cnt[k]=(S.cnt[k]||0)+1;
+ S.evs.unshift({k,n,val,el,sev});toast('⚠ '+n);
+ if(navigator.vibrate)navigator.vibrate(120);
+ const ul=$('ev');if(ul.firstChild&&ul.firstChild.className==='empty')ul.innerHTML='';
+ const li=document.createElement('li');li.innerHTML='<span>'+n+' <em>'+val.toFixed(1)+' '+u+'</em></span><em>'+fmt(el)+'</em>';
+ ul.prepend(li);while(ul.children.length>6)ul.lastChild.remove();
+}
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const avg=a=>a.length?a.reduce((x,y)=>x+y.s,0)/a.length:100;
+
+function render(el){
+ const sc=Math.round(S.live),L=lv(sc);document.body.className='run '+L;
+ $('num').textContent=sc;$('lbl').textContent=LBL[L];$('sub').textContent=(S.calibDone?'Trip time ':'Tuning sensors · ')+fmt(el);
+ $('fg').style.strokeDashoffset=CIRC*(1-sc/100);
+ const w=S.hist.filter(h=>h.t>=el-WIN),a5=Math.round(avg(w)),aT=Math.round(avg(S.hist));
+ setStat('s5',a5);setStat('sT',aT);$('sE').textContent=S.evs.length;
+ draw(w,el);
+}
+function setStat(id,v){const e=$(id);e.textContent=v;e.className='c-'+lv(v)}
+function meters(c,v,fresh){
+ const mx=[5,5,5,Math.max(8,S.thrJ*1.6)],vals=[c.brake,c.acc,c.turn,c.jolt],ths=[TH.brake,TH.acc,TH.turn,S.thrJ];
+ vals.forEach((x,i)=>{const b=$('b'+i);b.style.width=Math.min(100,x/mx[i]*100)+'%';
+  b.style.background=x>=ths[i]?'var(--r)':x>=ths[i]*.7?'var(--y)':'var(--g)';$('v'+i).textContent=x.toFixed(1)});
+ $('spd').textContent=(fresh?Math.round(v*3.6):'–')+' km/h · m/s²';
+}
+function chips(){const on=S.demo||Date.now()-S.gpsT<3500;$('cGps').className='chip'+(on?' on':'');$('cMot').className='chip'+(S.gotMotion?' on':'')}
+
+function draw(w,el){
+ const cv=$('cv'),dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+ const x=cv.getContext('2d');x.scale(dpr,dpr);const C=COL(),Y=s=>H-4-(H-8)*s/100;
+ x.globalAlpha=.14;x.fillStyle=C.r;x.fillRect(0,Y(60),W,H);x.fillStyle=C.y;x.fillRect(0,Y(80),W,Y(60)-Y(80));x.fillStyle=C.g;x.fillRect(0,0,W,Y(80));x.globalAlpha=1;
+ const t0=Math.max(0,el-WIN),span=Math.max(30,el-t0),X=t=>(t-t0)/span*W;
+ if(w.length>1){x.lineWidth=2.5;x.lineJoin='round';
+  for(let i=1;i<w.length;i++){x.strokeStyle=C[lv(w[i].s)];x.beginPath();x.moveTo(X(w[i-1].t),Y(w[i-1].s));x.lineTo(X(w[i].t),Y(w[i].s));x.stroke()}}
+ S.evs.forEach(e=>{if(e.el>=t0){const p=S.hist.find(h=>h.t>=e.el);if(p){x.fillStyle=C.r;x.beginPath();x.arc(X(e.el),Y(p.s),3.5,0,7);x.fill()}}});
+ x.fillStyle=C.mut;x.font='10px system-ui';x.fillText(span>=WIN?'5 min ago':fmt(span)+' ago',4,H-6);x.fillText('now',W-24,H-6);
+}
+
+function end(){
+ clearInterval(timer);window.removeEventListener('devicemotion',onMotion);
+ if(gpsId!=null)navigator.geolocation.clearWatch(gpsId);gpsId=null;try{wl&&wl.release()}catch(e){}
+ const el=(Date.now()-S.t0)/1000,aT=Math.round(avg(S.hist)),L=lv(aT);
+ const N={brake:'Harsh braking',acc:'Sudden acceleration',turn:'Sharp turns',jolt:'Abrupt movements'};
+ $('oN').textContent=S.hist.length?aT:'--';$('oN').className='num c-'+L;$('oL').textContent=S.hist.length?LBL[L]:'Trip ended before calibration finished';$('oL').className='lbl c-'+L;
+ let h='<li><span>Duration</span><b>'+fmt(el)+'</b></li><li><span>Distance</span><b>'+(S.dist/1000).toFixed(1)+' km</b></li><li><span>Total events</span><b>'+S.evs.length+'</b></li>';
+ Object.keys(N).forEach(k=>{if(S.cnt[k])h+='<li><span>'+N[k]+'</span><b>'+S.cnt[k]+'</b></li>'});
+ $('oList').innerHTML=h;$('ov').classList.add('show');
+ $('go').textContent='Start Trip';$('go').className='';$('demo').classList.remove('hide');
+ document.body.className='';$('num').textContent='--';$('lbl').textContent='Ready';$('sub').textContent='Press Start Trip';$('fg').style.strokeDashoffset=CIRC;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)}
+
+$('go').onclick=()=>{if(timer&&S){timer=null;end()}else start(false)};
+$('demo').onclick=()=>start(true);
+$('again').onclick=()=>{$('ov').classList.remove('show');['s5','sT'].forEach(i=>{$(i).textContent='--';$(i).className=''});$('sE').textContent='0';S=null};
+</script>
+</body></html>
